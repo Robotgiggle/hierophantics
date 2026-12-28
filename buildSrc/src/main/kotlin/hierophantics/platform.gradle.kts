@@ -10,7 +10,7 @@ import kotlin.io.path.div
 plugins {
     id("hierophantics.minecraft")
     id("hierophantics.utils.mod-dependencies")
-    id("com.github.johnrengelman.shadow")
+    id("com.gradleup.shadow")
     id("me.modmuss50.mod-publish-plugin")
 }
 
@@ -132,4 +132,9 @@ fun getLatestChangelog() = rootProject.file("CHANGELOG.md").useLines { lines ->
         .trim()
 }
 
-fun String.capitalize() = replaceFirstChar(Char::uppercase)
+// can't just capitalize first letter since NeoForge needs the F too
+fun String.capitalize() = when(this) {
+    "fabric" -> "Fabric"
+    "neoforge" -> "NeoForge"
+    else -> "ERROR"
+}

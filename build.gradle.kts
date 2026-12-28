@@ -10,6 +10,6 @@ architectury {
 
 tasks {
     register("runAllDatagen") {
-        dependsOn(":forge:runCommonDatagen")
+        dependsOn(":neoforge:runCommonDatagen")
     }
 }

@@ -82,14 +82,14 @@ publishMods {
 
 tasks {
     named("publishGithub") {
-        dependsOn(project(":forge").tasks.remapJar)
+        dependsOn(project(":neoforge").tasks.remapJar)
 
         // we need to do this here so that it waits until forge is already configured
         // otherwise tasks.remapJar doesn't exist yet
         publishMods {
             github {
                 additionalFiles.from(
-                    project(":forge").tasks.remapJar.get().archiveFile,
+                    project(":neoforge").tasks.remapJar.get().archiveFile,
                 )
             }
         }

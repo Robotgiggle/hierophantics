@@ -12,6 +12,12 @@ logoFile = "assets/hierophantics/icon.png"
 authors = "Robotgiggle"
 description = "An addon to Hex Casting that lets you work with extracted minds to create conditional hexes, merge villagers, and cast spells for less media."
 
+[[mixins]]
+config = "hierophantics-common.mixins.json"
+
+[[mixins]]
+config = "hierophantics-forge.mixins.json"
+
 [[dependencies.hierophantics]]
 modId = "forge"
 mandatory = true

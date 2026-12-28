@@ -5,20 +5,12 @@ plugins {
 val modId: String by project
 
 architectury {
-    forge()
+    platformSetupLoomIde()
+    neoForge()
 }
 
 loom {
-    forge {
-        convertAccessWideners = true
-        extraAccessWideners.add(loom.accessWidenerPath.get().asFile.name)
-
-        mixinConfig(
-            "hierophantics-common.mixins.json",
-            "hierophantics-forge.mixins.json",
-        )
-    }
-
+    accessWidenerPath.set(project(":common").loom.accessWidenerPath)
     runs {
         register("commonDatagen") {
             data()
@@ -54,12 +46,13 @@ hierophanticsModDependencies {
 }
 
 dependencies {
-    forge(libs.forge)
+    neoForge(libs.forge)
     modApi(libs.architectury.forge)
 
     implementation(libs.kotlin.forge)
 
-    modApi(libs.hexcasting.forge) { isTransitive = false }
+    // this uses api() rather than modApi() base hex's xplat accesswidener mapping is named rather than mojang
+    api(libs.hexcasting.forge) { isTransitive = false }
     // Hex Casting dependencies
     // we use modLocalRuntime to add these to the development runtime, but not at compile time or for consumers of this project
     // but we use PAUCAL for datagen, so that's part of the actual implementation

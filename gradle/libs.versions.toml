@@ -3,82 +3,83 @@
 # https://docs.gradle.org/current/userguide/platforms.html#sub::toml-dependencies-format
 
 [versions]
-java = "17" # must be an integer
+java = "21" # must be an integer
 
 kotlin = "2.2.21"
 kotlin-fabric = "1.13.7+kotlin.2.2.21"
-kotlin-forge = "4.12.0"
+kotlin-forge = "5.8.0"
 
 # Minecraft
 
-minecraft = "1.20.1"
-parchment = "2023.09.03"
+minecraft = "1.21.1"
+parchment = "2024.11.17"
 
-architectury = "9.2.14"
+architectury = "13.0.2"
 architectury-plugin = { require="[3.4, 3.5[" }
-architectury-loom = { require="[1.9, 1.10[" }
+architectury-loom = { require="[1.13, 1.17[" }
 
 fabric-loader = "0.19.2"
 fabric-api = "0.92.8+1.20.1"
 
-forge = "1.20.1-47.2.0"
+forge = "21.1.172"
 forge-dependency = "47" # for mods.toml
 
 # mods
 
-hexcasting = "0.11.4"
-paucal = "0.6.0-pre-118"
+hexcasting = "0.12.0-devel-pre-70"
+paucal = "0.7.1-pre-27"
 pkpcpbp = "0.2.0-pre-95"
 
-patchouli = "1.20.1-84"
-patchouli-fabric = "1.20.1-84-FABRIC"
-patchouli-forge = "1.20.1-84-FORGE"
+patchouli = "1.21.1-93"
+patchouli-fabric = "1.21.1-93-FABRIC"
+patchouli-forge = "1.21.1-93-NEOFORGE"
 
-trinkets = "3.7.0"
+trinkets = "3.10.0"
 
-cardinalComponents = "5.2.1"
+cardinalComponents = "6.1.2"
 serializationHooks = "0.4.99999"
-mixinExtras = "0.4.1"
-clothConfig = "11.1.106"
+mixinExtras = "0.5.0"
+clothConfig = "15.0.140"
 modMenu = "7.1.0"
-inline = "1.20.1-1.2.2"
+inline = "1.21.1-1.2.2"
 
-caelus = "3.1.0+1.20"
+caelus = "7.0.1+1.21.1"
 
 # other dependencies
 
 asm = "9.5"
-shadow = "7.1.2"
+shadow = "9.5.0"
 modPublish = "0.5.1"
 
 [bundles]
 asm = ["asm", "asm-analysis", "asm-commons", "asm-tree", "asm-util"]
 
 [libraries]
-kotlin-stdlib = { module="org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref="kotlin" }
+kotlin-stdlib = { module="org.jetbrains.kotlin:kotlin-stdlib", version.ref="kotlin" }
 kotlin-fabric = { module="net.fabricmc:fabric-language-kotlin", version.ref="kotlin-fabric" }
-kotlin-forge  = { module="thedarkcolour:kotlinforforge", version.ref="kotlin-forge" }
+kotlin-forge  = { module="thedarkcolour:kotlinforforge-neoforge", version.ref="kotlin-forge" }
 
 minecraft = { module="com.mojang:minecraft", version.ref="minecraft" }
 
-parchment = { module="org.parchmentmc.data:parchment-1.20.1", version.ref="parchment" }
+parchment = { module="org.parchmentmc.data:parchment-1.21.1", version.ref="parchment" }
 
 architectury        = { module="dev.architectury:architectury", version.ref="architectury" }
-architectury-forge  = { module="dev.architectury:architectury-forge", version.ref="architectury" }
+architectury-forge  = { module="dev.architectury:architectury-neoforge", version.ref="architectury" }
 architectury-fabric = { module="dev.architectury:architectury-fabric", version.ref="architectury" }
 
 fabric-loader = { module="net.fabricmc:fabric-loader", version.ref="fabric-loader" }
 fabric-api    = { module="net.fabricmc.fabric-api:fabric-api", version.ref="fabric-api" }
 
-forge = { module="net.minecraftforge:forge", version.ref="forge" }
+forge = { module="net.neoforged:neoforge", version.ref="forge" }
 
-hexcasting-common = { module="at.petra-k.hexcasting:hexcasting-common-1.20.1", version.ref="hexcasting" }
-hexcasting-fabric = { module="at.petra-k.hexcasting:hexcasting-fabric-1.20.1", version.ref="hexcasting" }
-hexcasting-forge  = { module="at.petra-k.hexcasting:hexcasting-forge-1.20.1", version.ref="hexcasting" }
+hexcasting-common = { module="libs:hexcasting-common-1.21.1", version.ref="hexcasting" }
+hexcasting-fabric = { module="libs:hexcasting-fabric-1.21.1", version.ref="hexcasting" }
+hexcasting-forge  = { module="libs:hexcasting-neoforge-1.21.1", version.ref="hexcasting" }
 
-paucal-common = { module="at.petra-k.paucal:paucal-common-1.20.1", version.ref="paucal" }
-paucal-fabric = { module="at.petra-k.paucal:paucal-fabric-1.20.1", version.ref="paucal" }
-paucal-forge  = { module="at.petra-k.paucal:paucal-forge-1.20.1", version.ref="paucal" }
+# these files were renamed to fit the convention (original names are paucal-[version]+1.21.1-[platform].jar)
+paucal-common = { module="libs:paucal-common-1.21.1", version.ref="paucal" }
+paucal-fabric = { module="libs:paucal-fabric-1.21.1", version.ref="paucal" }
+paucal-forge  = { module="libs:paucal-neoforge-1.21.1", version.ref="paucal" }
 
 patchouli-xplat  = { module="vazkii.patchouli:Patchouli-xplat", version.ref="patchouli" }
 patchouli-fabric = { module="vazkii.patchouli:Patchouli", version.ref="patchouli-fabric" }
@@ -86,21 +87,21 @@ patchouli-forge  = { module="vazkii.patchouli:Patchouli", version.ref="patchouli
 
 trinkets = { module="dev.emi:trinkets", version.ref="trinkets" }
 
-cardinalComponents = { module="dev.onyxstudios.cardinal-components-api:cardinal-components-api", version.ref="cardinalComponents" }
+cardinalComponents = { module="org.ladysnake.cardinal-components-api:cardinal-components-api", version.ref="cardinalComponents" }
 modMenu            = { module="com.terraformersmc:modmenu", version.ref="modMenu" }
 
 mixinExtras-common = { module="io.github.llamalad7:mixinextras-common", version.ref="mixinExtras" }
 mixinExtras-fabric = { module="io.github.llamalad7:mixinextras-fabric", version.ref="mixinExtras" }
-mixinExtras-forge  = { module="io.github.llamalad7:mixinextras-forge", version.ref="mixinExtras" }
+mixinExtras-forge  = { module="io.github.llamalad7:mixinextras-neoforge", version.ref="mixinExtras" }
 
 clothConfig-common = { module="me.shedaniel.cloth:cloth-config", version.ref="clothConfig" }
 clothConfig-fabric = { module="me.shedaniel.cloth:cloth-config-fabric", version.ref="clothConfig" }
-clothConfig-forge  = { module="me.shedaniel.cloth:cloth-config-forge", version.ref="clothConfig" }
+clothConfig-forge  = { module="me.shedaniel.cloth:cloth-config-neoforge", version.ref="clothConfig" }
 
-caelus = { module="top.theillusivec4.caelus:caelus-forge", version.ref="caelus" }
+caelus = { module="com.illusivesoulworks.caelus:caelus-neoforge", version.ref="caelus" }
 
 inline-fabric = { module="com.samsthenerd.inline:inline-fabric", version.ref="inline" }
-inline-forge  = { module="com.samsthenerd.inline:inline-forge", version.ref="inline" }
+inline-forge  = { module="com.samsthenerd.inline:inline-neoforge", version.ref="inline" }
 
 asm          = { module="org.ow2.asm:asm", version.ref="asm" }
 asm-analysis = { module="org.ow2.asm:asm-analysis", version.ref="asm" }
@@ -117,6 +118,6 @@ kotlin-jvm = { id="org.jetbrains.kotlin.jvm", version.ref="kotlin" }
 architectury      = { id="architectury-plugin", version.ref="architectury-plugin" }
 architectury-loom = { id="dev.architectury.loom", version.ref="architectury-loom" }
 
-shadow     = { id="com.github.johnrengelman.shadow", version.ref="shadow" }
+shadow     = { id="com.gradleup.shadow", version.ref="shadow" }
 modPublish = { id="me.modmuss50.mod-publish-plugin", version.ref="modPublish" }
 pkJson5    = { id="at.petra-k.pkpcpbp.PKJson5Plugin", version.ref="pkpcpbp" }
