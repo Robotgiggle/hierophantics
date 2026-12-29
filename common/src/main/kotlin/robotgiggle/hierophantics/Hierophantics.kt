@@ -35,10 +35,10 @@ object Hierophantics {
     }
 
     fun init() {
-        HierophanticsAdvancements.init()
 		HierophanticsNetworking.init()
         HierophanticsConfig.init()
         initRegistries(
+            HierophanticsAdvancements,
             HierophanticsActions,
             HierophanticsBlocks,
             HierophanticsBlockEntities,

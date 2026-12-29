@@ -4,6 +4,9 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.Tag
+import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.codec.ByteBufCodecs
+import net.minecraft.network.codec.StreamCodec
 
 @JvmRecord
 data class Trigger(val type: String, val threshold: Double, val dmgType: String, val inverted: Boolean) {
@@ -27,6 +30,14 @@ data class Trigger(val type: String, val threshold: Double, val dmgType: String,
             Codec.STRING.fieldOf("dmgType").forGetter(Trigger::dmgType),
             Codec.BOOL.fieldOf("inverted").forGetter(Trigger::inverted)
         ).apply(instance, ::Trigger) }
+
+        val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, Trigger> = StreamCodec.composite(
+            ByteBufCodecs.STRING_UTF8, Trigger::type,
+            ByteBufCodecs.DOUBLE, Trigger::threshold,
+            ByteBufCodecs.STRING_UTF8, Trigger::dmgType,
+            ByteBufCodecs.BOOL, Trigger::inverted,
+            ::Trigger
+        )
 
 //        fun deserialize(nbt: Tag): Trigger {
 //            val type = (nbt as CompoundTag).getString("trigger")

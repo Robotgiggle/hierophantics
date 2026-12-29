@@ -10,6 +10,6 @@ object HierophanticsItems : HierophanticsRegistrar<Item>(Registries.ITEM, { Buil
     // no items here, this just exists so that BlockItems can use its props and register() method
 
     val props: Item.Properties get() = Item.Properties().`arch$tab`(
-        ResourceKey.create(Registries.CREATIVE_MODE_TAB, ResourceLocation("hexcasting:hexcasting"))
+        ResourceKey.create(Registries.CREATIVE_MODE_TAB, ResourceLocation.parse("hexcasting:hexcasting"))
     )
 }

@@ -15,7 +15,7 @@ object HierophanticsBlocks : HierophanticsRegistrar<Block>(Registries.BLOCK, { B
     val FLAY_BED = blockItem("flay_bed", HierophanticsItems.props, { FlayBedBlock() } )
 
     @JvmField 
-    val EDIFIED_WORKSTATION = blockItem("edified_workstation", HierophanticsItems.props, { Block(Properties.copy(HexBlocks.EDIFIED_PLANKS)) })
+    val EDIFIED_WORKSTATION = blockItem("edified_workstation", HierophanticsItems.props, { Block(Properties.ofFullCopy(HexBlocks.EDIFIED_PLANKS.get())) })
 
     private fun <T : Block> blockItem(name: String, props: Item.Properties, builder: () -> T) =
         blockItem(name, builder) { BlockItem(it, props) }

@@ -32,13 +32,13 @@ import robotgiggle.hierophantics.HierophanticsVillagers
 import robotgiggle.hierophantics.inits.HierophanticsEffects
 import robotgiggle.hierophantics.inits.HierophanticsAdvancements
 import robotgiggle.hierophantics.inits.HierophanticsBlockEntities
-import robotgiggle.hierophantics.inits.BaseCriterion
 import robotgiggle.hierophantics.networking.msg.MsgOwnedMindsS2C
 import robotgiggle.hierophantics.networking.msg.MsgHallucinationTriggerS2C
 
 import at.petrak.hexcasting.api.casting.ParticleSpray
 import at.petrak.hexcasting.api.pigment.FrozenPigment
 import at.petrak.hexcasting.common.lib.HexItems
+import robotgiggle.hierophantics.inits.BaseCriterionTrigger
 import kotlin.math.pow
 
 class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(HierophanticsBlockEntities.FLAY_BED.value, pos, state) {
@@ -66,7 +66,7 @@ class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Hieroph
             
             if (subject == sacrifice) {
                 // villager -> itself: trigger advancement, don't flay since the mind goes right back in
-                triggerForNearestPlayer(HierophanticsAdvancements.FUSE_TO_SELF, world)
+                triggerForNearestPlayer(HierophanticsAdvancements.FUSE_TO_SELF.value, world)
                 world.playSound(null, headPos, SoundEvents.ZOMBIE_VILLAGER_CONVERTED, SoundSource.BLOCKS, 1.2f, 1f)
                 makeParticles(world, pigment, 60)
                 return false
@@ -78,7 +78,7 @@ class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Hieroph
                 val newTotal = HieroServerState.getPlayerState(subject).addMind(world.server, villagerName)
                 MsgOwnedMindsS2C(newTotal).sendToPlayer(subject)
                 MsgHallucinationTriggerS2C(3.0).sendToPlayer(subject)
-                HierophanticsAdvancements.EMBED_MIND.trigger(subject)
+                HierophanticsAdvancements.EMBED_MIND.value.trigger(subject)
             } else if (subject is ServerPlayer && sacrifice is Allay) {
                 // allay -> player: apply or lengthen media discount effect and trigger the advancement
                 if (subject.hasEffect(HierophanticsEffects.MEDIA_DISCOUNT.asHolder())) {
@@ -89,7 +89,7 @@ class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Hieroph
                 } else {
                     subject.addEffect(MobEffectInstance(HierophanticsEffects.MEDIA_DISCOUNT.asHolder(), 6000))
                 }
-                HierophanticsAdvancements.EMBED_MIND.trigger(subject)
+                HierophanticsAdvancements.EMBED_MIND.value.trigger(subject)
             } else if (subject is Villager && sacrifice is Villager) {
                 // villager -> villager: increase level, merge trade offers, convert to quiltmind if professions don't match
                 val data = subject.getVillagerData()
@@ -105,7 +105,7 @@ class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Hieroph
                 subject.setOffers(trades)
                 subject.villagerXp = VillagerData.getMinXpPerLevel(newLevel)
 
-                triggerForNearestPlayer(HierophanticsAdvancements.FUSE_VILLAGERS, world)
+                triggerForNearestPlayer(HierophanticsAdvancements.FUSE_VILLAGERS.value, world)
             } else {
                 // subject is null or some invalid entity: log error, don't flay the victim
                 Hierophantics.LOGGER.warn("Imbuement Bed couldn't find sleeping player or villager")
@@ -117,7 +117,7 @@ class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Hieroph
             world.playSound(null, headPos, SoundEvents.ZOMBIE_VILLAGER_CONVERTED, SoundSource.BLOCKS, 1.2f, 1f)
             makeParticles(world, pigment, 60)
         } else {
-            triggerForNearestPlayer(HierophanticsAdvancements.WASTE_MIND, world)
+            triggerForNearestPlayer(HierophanticsAdvancements.WASTE_MIND.value, world)
             makeParticles(world, dyeColor(DyeColor.RED), 80)
         }
         return true
@@ -171,7 +171,7 @@ class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Hieroph
         }
     }
 
-    fun triggerForNearestPlayer(adv: BaseCriterion<*>, world: ServerLevel) {
+    fun triggerForNearestPlayer(adv: BaseCriterionTrigger<*>, world: ServerLevel) {
         val nearestPlayer = world.getNearestPlayer(
             worldPosition.x.toDouble(),
             worldPosition.y.toDouble(),

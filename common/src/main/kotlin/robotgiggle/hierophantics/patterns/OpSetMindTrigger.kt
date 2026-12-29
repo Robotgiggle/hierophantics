@@ -50,7 +50,7 @@ object OpSetMindTrigger : SpellAction {
 				val triggerIota = triggerOrNull as TriggerIota
                 mind.trigger = triggerIota.trigger
 				if (state.allTriggersUsed()) {
-					HierophanticsAdvancements.ALL_TRIGGERS.trigger(caster)
+					HierophanticsAdvancements.ALL_TRIGGERS.value.trigger(caster)
 				}
 			}
 		}

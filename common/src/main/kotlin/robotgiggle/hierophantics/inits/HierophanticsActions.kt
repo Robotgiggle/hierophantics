@@ -39,6 +39,6 @@ object HierophanticsActions : HierophanticsRegistrar<ActionRegistryEntry>(HexReg
         make(name, startDir, signature) { action }
 
     private fun make(name: String, startDir: HexDir, signature: String, getAction: () -> Action) = register(name) {
-        ActionRegistryEntry(HexPattern.fromAngles(signature, startDir), getAction())
+        ActionRegistryEntry(HexPattern.fromAngleString(signature, startDir), getAction())
     }
 }
