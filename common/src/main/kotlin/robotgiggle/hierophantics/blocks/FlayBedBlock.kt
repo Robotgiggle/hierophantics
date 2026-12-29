@@ -25,7 +25,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.BlockGetter
 
-class FlayBedBlock : BedBlock(DyeColor.BLACK, Properties.copy(Blocks.DEEPSLATE_TILES).strength(4f, 4f)) {
+class FlayBedBlock : BedBlock(DyeColor.BLACK, Properties.ofFullCopy(Blocks.DEEPSLATE_TILES).strength(4f, 4f)) {
     init {
         registerDefaultState(stateDefinition.any()
             .setValue(PART, BedPart.FOOT)
@@ -68,7 +68,7 @@ class FlayBedBlock : BedBlock(DyeColor.BLACK, Properties.copy(Blocks.DEEPSLATE_T
     }
 
     // this is identical to BedBlock except it doesn't try to explode in other dims
-    override fun use(blockState: BlockState, world: Level, blockPos: BlockPos, Player: Player, hand: InteractionHand, blockHitResult: BlockHitResult): InteractionResult {
+    override fun useWithoutItem(blockState: BlockState, world: Level, blockPos: BlockPos, Player: Player, blockHitResult: BlockHitResult): InteractionResult {
         if (world.isClientSide) return InteractionResult.CONSUME
         var sleepPos = blockPos
         if (blockState.getValue(PART) == BedPart.FOOT) {

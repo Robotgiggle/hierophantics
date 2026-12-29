@@ -26,7 +26,7 @@ object Hierophantics {
     val LOGGER: Logger = LogManager.getLogger(MOD_ID)
 
     @JvmStatic
-	fun id(string: String) = ResourceLocation(MOD_ID, string)
+	fun id(string: String) = ResourceLocation.fromNamespaceAndPath(MOD_ID, string)
 
     @JvmStatic
     fun isAprilFools(): Boolean {

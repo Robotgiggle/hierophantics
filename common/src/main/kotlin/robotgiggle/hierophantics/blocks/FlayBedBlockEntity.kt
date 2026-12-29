@@ -81,13 +81,13 @@ class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Hieroph
                 HierophanticsAdvancements.EMBED_MIND.trigger(subject)
             } else if (subject is ServerPlayer && sacrifice is Allay) {
                 // allay -> player: apply or lengthen media discount effect and trigger the advancement
-                if (subject.hasEffect(HierophanticsEffects.MEDIA_DISCOUNT.value)) {
-                    val oldTicks = subject.getEffect(HierophanticsEffects.MEDIA_DISCOUNT.value)!!.duration
+                if (subject.hasEffect(HierophanticsEffects.MEDIA_DISCOUNT.asHolder())) {
+                    val oldTicks = subject.getEffect(HierophanticsEffects.MEDIA_DISCOUNT.asHolder())!!.duration
                     val newTicks = (6000 * Math.E.pow((-oldTicks / 12000).toDouble())).toInt()
-                    subject.removeEffect(HierophanticsEffects.MEDIA_DISCOUNT.value)
-                    subject.addEffect(MobEffectInstance(HierophanticsEffects.MEDIA_DISCOUNT.value, newTicks + oldTicks))
+                    subject.removeEffect(HierophanticsEffects.MEDIA_DISCOUNT.asHolder())
+                    subject.addEffect(MobEffectInstance(HierophanticsEffects.MEDIA_DISCOUNT.asHolder(), newTicks + oldTicks))
                 } else {
-                    subject.addEffect(MobEffectInstance(HierophanticsEffects.MEDIA_DISCOUNT.value, 6000))
+                    subject.addEffect(MobEffectInstance(HierophanticsEffects.MEDIA_DISCOUNT.asHolder(), 6000))
                 }
                 HierophanticsAdvancements.EMBED_MIND.trigger(subject)
             } else if (subject is Villager && sacrifice is Villager) {
@@ -155,7 +155,7 @@ class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Hieroph
                  && ItemStack.matches(oldOffer.result, newOffer.result)
                 ) {
                     existingList[i] = MerchantOffer(
-                        oldOffer.baseCostA, oldOffer.costB, oldOffer.result,
+                        oldOffer.itemCostA, oldOffer.itemCostB, oldOffer.result,
                         oldOffer.maxUses + newOffer.maxUses,
                         oldOffer.xp, oldOffer.priceMultiplier
                     )
@@ -182,7 +182,7 @@ class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Hieroph
     
     fun dyeColor(color: DyeColor): FrozenPigment {
         return FrozenPigment(
-            ItemStack(HexItems.DYE_PIGMENTS[color]!!),
+            ItemStack(HexItems.DYE_PIGMENTS[color]!!.get()),
             Util.NIL_UUID
         )
     }

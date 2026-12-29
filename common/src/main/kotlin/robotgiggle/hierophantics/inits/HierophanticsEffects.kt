@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
+import robotgiggle.hierophantics.Hierophantics
 
 object HierophanticsEffects : HierophanticsRegistrar<MobEffect>(Registries.MOB_EFFECT, { BuiltInRegistries.MOB_EFFECT }) {
     @JvmField
@@ -20,9 +21,9 @@ class MediaDiscountEffect : MobEffect(MobEffectCategory.BENEFICIAL, 0x64fbff) {
     init {
         this.addAttributeModifier(
             HexAttributes.MEDIA_CONSUMPTION_MODIFIER,
-            "6845b7c1-3b9c-4164-bb37-e9d35283198b",
+            Hierophantics.id("media_discount"),
             (HierophanticsConfig.server.mediaDiscount - 1),
-            Operation.MULTIPLY_TOTAL
+            Operation.ADD_MULTIPLIED_TOTAL
         )
     }
 }

@@ -27,12 +27,12 @@ object HierophanticsClient {
         Items.COD, Items.SALMON, Items.PUFFERFISH, Items.TROPICAL_FISH
     )
     val mediaItems = listOf(
-        HexItems.AMETHYST_DUST, Items.AMETHYST_SHARD,
-        HexItems.CHARGED_AMETHYST, HexItems.QUENCHED_SHARD
+        HexItems.AMETHYST_DUST.get(), Items.AMETHYST_SHARD,
+        HexItems.CHARGED_AMETHYST.get(), HexItems.QUENCHED_SHARD.get()
     )
     val mediaBlocks = listOf(
         Items.AMETHYST_BLOCK, Items.BUDDING_AMETHYST,
-        HexBlocks.QUENCHED_ALLAY.asItem()
+        HexBlocks.QUENCHED_ALLAY.get().asItem()
     )
     
     fun init() {
@@ -76,14 +76,14 @@ object HierophanticsClient {
         }
 
         // hallucinate media items due to Manifold Mind
-        if (Minecraft.getInstance().player!!.hasEffect((HierophanticsEffects.MEDIA_DISCOUNT.value)) ) {
+        if (Minecraft.getInstance().player!!.hasEffect(HierophanticsEffects.MEDIA_DISCOUNT.asHolder()) ) {
             if (rng > (1 - config.mediaRate) * 10000) {
                 if (Hierophantics.isAprilFools())
                     return ItemStack(fish[rng % 4], original.count)
                 else if (original.item is BlockItem)
                     return ItemStack(mediaBlocks[rng % 3], original.count)
                 else if (original.item is TieredItem || original.item is ItemStaff)
-                    return ItemStack(HexItems.STAFF_QUENCHED, original.count)
+                    return ItemStack(HexItems.STAFF_QUENCHED.get(), original.count)
                 else
                     return ItemStack(mediaItems[rng % 4], original.count)
             }

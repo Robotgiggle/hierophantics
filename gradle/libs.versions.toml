@@ -22,7 +22,7 @@ fabric-loader = "0.19.2"
 fabric-api = "0.92.8+1.20.1"
 
 forge = "21.1.172"
-forge-dependency = "47" # for mods.toml
+forge-dependency = "21" # for mods.toml
 
 # mods
 

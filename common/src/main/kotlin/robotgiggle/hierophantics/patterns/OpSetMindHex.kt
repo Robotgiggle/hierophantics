@@ -10,6 +10,7 @@ import at.petrak.hexcasting.api.casting.iota.ListIota
 import at.petrak.hexcasting.api.casting.mishaps.MishapOthersName
 import at.petrak.hexcasting.api.casting.getList
 import at.petrak.hexcasting.api.misc.MediaConstants
+import at.petrak.hexcasting.api.utils.TreeList
 import robotgiggle.hierophantics.data.HieroServerState
 import robotgiggle.hierophantics.data.HieroPlayerState
 import robotgiggle.hierophantics.iotas.getMindReference
@@ -17,6 +18,7 @@ import robotgiggle.hierophantics.mishaps.*
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.nbt.CompoundTag
 import robotgiggle.hierophantics.data.HieroMind
+import java.util.Optional
 
 object OpSetMindHex : SpellAction {
 	override val argc = 2
@@ -37,10 +39,8 @@ object OpSetMindHex : SpellAction {
 			args.getList(1, argc)
 		}
 
-		val trueName = MishapOthersName.getTrueNameFromDatum(args[1], env.castingEntity as? ServerPlayer)
-        if (trueName != null) {
-			throw MishapOthersName(trueName)
-		}
+		val mishap = MishapOthersName.getTrueNameMishapFromDatum(env.world, args[1], env.castingEntity as? ServerPlayer)
+        if (mishap != null) throw mishap
 
 		return SpellAction.Result(
 			Spell(mind, args[1]),
@@ -51,9 +51,9 @@ object OpSetMindHex : SpellAction {
 	private data class Spell(val mind: HieroMind, val payload: Iota) : RenderedSpell {
 		override fun cast(env: CastingEnvironment) {
 			if (payload is NullIota) {
-				mind.hex = CompoundTag()
+				mind.hex = Optional.empty()
 			} else {
-				mind.hex = IotaType.serialize(payload as ListIota)
+				mind.hex = Optional.of((payload as ListIota).list)
 			}
 		}
 	}

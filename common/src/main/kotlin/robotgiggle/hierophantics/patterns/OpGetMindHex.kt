@@ -19,11 +19,7 @@ object OpGetMindHex : ConstMediaAction {
 		if (state.disabled) throw MindsDisabledMishap("read", mindRef.host == env.castingEntity)
 		val mind = state.getMind(mindRef.name)
 
-		val storedHex = IotaType.deserialize(mind.hex, env.world)
-		if (storedHex is ListIota) {
-			return listOf(storedHex)
-		} else {
-			return listOf(NullIota())
-		}
+		val result = mind.hex.map<Iota>(::ListIota).orElse(NullIota())
+		return listOf(result!!)
 	}
 }

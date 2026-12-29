@@ -2,6 +2,7 @@ package robotgiggle.hierophantics.inits
 
 import dev.architectury.platform.Platform
 import net.fabricmc.api.EnvType
+import net.minecraft.core.Holder
 import robotgiggle.hierophantics.Hierophantics
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
@@ -48,7 +49,7 @@ abstract class HierophanticsRegistrar<T : Any>(
         }
     }
 
-    open inner class Entry<V : T>(
+    open inner class Entry<V : T> (
         val id: ResourceLocation,
         private val lazyValue: Lazy<V>,
     ) {
@@ -58,6 +59,10 @@ abstract class HierophanticsRegistrar<T : Any>(
 
         /** Do not access until the mod has been initialized! */
         val value by lazyValue
+
+        fun asHolder() : Holder<T> {
+            return registry.wrapAsHolder(value)
+        }
 
         override fun equals(other: Any?) = when (other) {
             is HierophanticsRegistrar<*>.Entry<*> -> key.registry().equals(other.key.registry()) && id.equals(other.id)

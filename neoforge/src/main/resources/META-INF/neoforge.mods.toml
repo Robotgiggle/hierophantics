@@ -19,7 +19,7 @@ config = "hierophantics-common.mixins.json"
 config = "hierophantics-forge.mixins.json"
 
 [[dependencies.hierophantics]]
-modId = "forge"
+modId = "neoforge"
 mandatory = true
 versionRange = "[${versions.forge_dependency},)"
 ordering = "NONE"

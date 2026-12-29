@@ -13,18 +13,19 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.MinecraftServer
 
 import at.petrak.hexcasting.api.HexAPI
+import com.mojang.serialization.Codec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import robotgiggle.hierophantics.mishaps.MindFreedMishap
 
 import java.util.function.Predicate
 
-class HieroPlayerState {
-	// this stuff gets serde'd
-	var ownedMinds = 0
-	var disabled = false
-	var lastDmgType = ""
+class HieroPlayerState(
+	var ownedMinds: Int = 0,
+	var disabled: Boolean = false,
+	var lastDmgType: String = "",
 	val hieroMinds: MutableMap<String, HieroMind> = mutableMapOf()
-	
-	// this stuff doesn't
+) {
+	// this stuff does not get serialized
 	var prevHealth = -1.0
 	var prevBreath = -1.0
 	var prevHunger = -1.0
@@ -122,32 +123,39 @@ class HieroPlayerState {
 		triggerMinds(player, {t -> t.type == triggerType}, initialIota)
 	}
 
-	fun serialize(): CompoundTag {
-		val compound = CompoundTag()
-		compound.putInt("owned", ownedMinds)
-		compound.putBoolean("disabled", disabled)
-		compound.putString("lastDmgType", lastDmgType)
-		val minds = ListTag()
-		hieroMinds.forEach { (name, mind) ->
-			val mindNbt = CompoundTag()
-			mindNbt.putString("name", name)
-			mindNbt.putCompound("mind", mind.serialize())
-			minds.add(mindNbt)
-		}
-		compound.putList("minds", minds)
-		return compound
-	}
+//	fun serialize(): CompoundTag {
+//		val compound = CompoundTag()
+//		compound.putInt("owned", ownedMinds)
+//		compound.putBoolean("disabled", disabled)
+//		compound.putString("lastDmgType", lastDmgType)
+//		val minds = ListTag()
+//		hieroMinds.forEach { (name, mind) ->
+//			val mindNbt = CompoundTag()
+//			mindNbt.putString("name", name)
+//			mindNbt.putCompound("mind", mind.serialize())
+//			minds.add(mindNbt)
+//		}
+//		compound.putList("minds", minds)
+//		return compound
+//	}
 
 	companion object {
-		fun deserialize(compound: CompoundTag): HieroPlayerState {
-			val state = HieroPlayerState()
-			state.ownedMinds = compound.getInt("owned")
-			state.disabled = compound.getBoolean("disabled")
-			state.lastDmgType = compound.getString("lastDmgType")
-			compound.getList("minds", Tag.TAG_COMPOUND.toInt()).forEach { mind ->
-				state.hieroMinds[mind.asCompound.getString("name")] = HieroMind.deserialize(mind.asCompound.getCompound("mind"))
-			}
-			return state
-		}
+		val CODEC: Codec<HieroPlayerState> = RecordCodecBuilder.create { instance -> instance.group(
+			Codec.INT.fieldOf("owned").forGetter(HieroPlayerState::ownedMinds),
+			Codec.BOOL.fieldOf("disabled").forGetter(HieroPlayerState::disabled),
+			Codec.STRING.fieldOf("lastDmgType").forGetter(HieroPlayerState::lastDmgType),
+			Codec.unboundedMap(Codec.STRING, HieroMind.CODEC).fieldOf("minds").forGetter(HieroPlayerState::hieroMinds)
+		).apply(instance, ::HieroPlayerState) }
+
+//		fun deserialize(compound: CompoundTag): HieroPlayerState {
+//			val state = HieroPlayerState()
+//			state.ownedMinds = compound.getInt("owned")
+//			state.disabled = compound.getBoolean("disabled")
+//			state.lastDmgType = compound.getString("lastDmgType")
+//			compound.getList("minds", Tag.TAG_COMPOUND.toInt()).forEach { mind ->
+//				state.hieroMinds[mind.asCompound.getString("name")] = HieroMind.deserialize(mind.asCompound.getCompound("mind"))
+//			}
+//			return state
+//		}
 	}
 }
