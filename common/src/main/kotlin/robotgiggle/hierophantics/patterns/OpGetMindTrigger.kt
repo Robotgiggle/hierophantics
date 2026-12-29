@@ -13,9 +13,10 @@ object OpGetMindTrigger : ConstMediaAction {
     override val argc = 1
     override fun execute(args: List<Iota>, env: CastingEnvironment): List<Iota> {
 		val mindRef = args.getMindReference(0, argc)
+        val mindHost = mindRef.getHost(env.world) ?: throw HostNotFoundMishap()
 
-        val state = HieroServerState.getPlayerState(mindRef.host)
-        if (state.disabled) throw MindsDisabledMishap("read", mindRef.host == env.castingEntity)
+        val state = HieroServerState.getPlayerState(mindHost)
+        if (state.disabled) throw MindsDisabledMishap("read", mindHost == env.castingEntity)
         val mind = state.getMind(mindRef.name)
 
         if (mind.trigger.type.equals("none")) {

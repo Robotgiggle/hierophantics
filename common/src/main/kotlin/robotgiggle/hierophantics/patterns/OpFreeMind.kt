@@ -17,7 +17,7 @@ object OpFreeMind : SpellAction {
         val caster = env.castingEntity
 		val mindRef = args.getMindReference(0, argc)
 
-		if (caster == null || caster !is ServerPlayer || mindRef.host != caster) {
+		if (caster == null || caster !is ServerPlayer || mindRef.getHost(env.world) != caster) {
 			throw NotYourMindMishap()
 		}
 

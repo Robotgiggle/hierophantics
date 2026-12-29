@@ -99,7 +99,7 @@ public class PlayerMixin {
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isSleeping()Z"))
     private boolean notSleepingIfOnFlayBed(Player instance, Operation<Boolean> original) {
         Block sleepingOn = instance.level().getBlockState(instance.blockPosition()).getBlock();
-        if (sleepingOn instanceof FlayBedBlock && !instance.hasEffect(HierophanticsEffects.SLEEP_ANYWHERE.getValue()))
+        if (sleepingOn instanceof FlayBedBlock && !instance.hasEffect(HierophanticsEffects.SLEEP_ANYWHERE.asHolder()))
             return false;
         return original.call(instance);
     }
@@ -109,7 +109,7 @@ public class PlayerMixin {
     private void cantResetTimeIfOnFlayBed(CallbackInfoReturnable<Boolean> ci) {
         Player player = (Player) (Object) this;
         Block sleepingOn = player.level().getBlockState(player.blockPosition()).getBlock();
-        if (sleepingOn instanceof FlayBedBlock && !player.hasEffect(HierophanticsEffects.SLEEP_ANYWHERE.getValue()))
+        if (sleepingOn instanceof FlayBedBlock && !player.hasEffect(HierophanticsEffects.SLEEP_ANYWHERE.asHolder()))
             ci.setReturnValue(false);
     }
 }

@@ -14,6 +14,7 @@ import robotgiggle.hierophantics.inits.HierophanticsEffects
 import robotgiggle.hierophantics.inits.HierophanticsConfig
 import robotgiggle.hierophantics.inits.HierophanticsConfig.GlobalConfig
 import me.shedaniel.autoconfig.AutoConfig
+import robotgiggle.hierophantics.networking.HierophanticsNetworking
 import kotlin.math.abs
 
 object HierophanticsClient {
@@ -36,6 +37,7 @@ object HierophanticsClient {
     )
     
     fun init() {
+        HierophanticsNetworking.initClient()
         HierophanticsConfig.initClient()
     }
 

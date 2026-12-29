@@ -16,7 +16,7 @@ object OpGetMinds : ConstMediaAction {
 		if (caster != null && caster is ServerPlayer) {
 			val minds = HieroServerState.getPlayerState(caster).hieroMinds
 			val output = mutableListOf<Iota>()
-			minds.forEach { (name, _) -> output.add(MindReferenceIota(name, caster)) }
+			minds.forEach { (name, _) -> output.add(MindReferenceIota(name, caster.uuid)) }
 			return listOf(ListIota(output))
 		}
 		return listOf(NullIota())

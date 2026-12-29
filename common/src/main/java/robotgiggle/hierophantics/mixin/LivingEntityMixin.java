@@ -33,7 +33,7 @@ public class LivingEntityMixin {
 	@Inject(method = "checkBedExists", at = @At("HEAD"), cancellable = true)
 	private void allowSleepingAnywhere(CallbackInfoReturnable<Boolean> ci) {
 		LivingEntity entity = (LivingEntity) (Object) this;
-		if (entity.hasEffect(HierophanticsEffects.SLEEP_ANYWHERE.getValue())) {
+		if (entity.hasEffect(HierophanticsEffects.SLEEP_ANYWHERE.asHolder())) {
 			ci.setReturnValue(true);
 		}
 	}

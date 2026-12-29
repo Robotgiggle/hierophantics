@@ -24,7 +24,7 @@ import robotgiggle.hierophantics.mixin.accessor.PlayerAccessor
 object OpVillagerSleep : SpellAction {
     override val argc = 1
     override fun execute(args: List<Iota>, env: CastingEnvironment): SpellAction.Result {
-        val target = args.getLivingEntityButNotArmorStand(0, argc)
+        val target = args.getLivingEntityButNotArmorStand(env.world, 0, argc)
         env.assertEntityInRange(target)
 
         if (!(target is Villager || target is Player && playerIsSleepable(target))) {
@@ -55,7 +55,7 @@ object OpVillagerSleep : SpellAction {
                 if (env.getWorld().isNight) {
                     target.startSleeping(target.blockPosition())
                     (target as PlayerAccessor).setSleepCounter(0)
-                    target.addEffect(MobEffectInstance(HierophanticsEffects.SLEEP_ANYWHERE.value, 300, 0, false, false))
+                    target.addEffect(MobEffectInstance(HierophanticsEffects.SLEEP_ANYWHERE.asHolder(), 300, 0, false, false))
                     env.getWorld().updateSleepingPlayerList()
                 }
             }

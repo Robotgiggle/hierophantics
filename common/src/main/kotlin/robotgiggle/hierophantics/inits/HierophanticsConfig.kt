@@ -14,6 +14,8 @@ import me.shedaniel.autoconfig.serializer.PartitioningSerializer
 import me.shedaniel.autoconfig.serializer.PartitioningSerializer.GlobalData
 import me.shedaniel.autoconfig.serializer.Toml4jConfigSerializer
 import net.minecraft.network.FriendlyByteBuf
+import net.minecraft.network.codec.ByteBufCodecs
+import net.minecraft.network.codec.StreamCodec
 import net.minecraft.util.Mth
 import vazkii.patchouli.api.PatchouliAPI
 import robotgiggle.hierophantics.Hierophantics
@@ -114,20 +116,30 @@ object HierophanticsConfig {
             this.mediaDiscount = Mth.clamp(this.mediaDiscount, 0.0, 1.0)
         }
 
-        fun encode(buf: FriendlyByteBuf) {
-            buf.writeInt(maxMinds)
-            buf.writeDouble(mediaDiscount)
-            buf.writeBoolean(playerSleepSpell)
-            buf.writeBoolean(earlyDamageTriggers)
-        }
+//        fun encode(buf: FriendlyByteBuf) {
+//            buf.writeInt(maxMinds)
+//            buf.writeDouble(mediaDiscount)
+//            buf.writeBoolean(playerSleepSpell)
+//            buf.writeBoolean(earlyDamageTriggers)
+//        }
 
         companion object {
-            fun decode(buf: FriendlyByteBuf) = ServerConfig().apply {
-                maxMinds = buf.readInt()
-                mediaDiscount = buf.readDouble()
-                playerSleepSpell = buf.readBoolean()
-                earlyDamageTriggers = buf.readBoolean()
-            }
+            val STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.INT, ServerConfig::maxMinds,
+                ByteBufCodecs.DOUBLE, ServerConfig::mediaDiscount,
+                ByteBufCodecs.BOOL, ServerConfig::playerSleepSpell,
+                ByteBufCodecs.BOOL, ServerConfig::earlyDamageTriggers,
+                { a, b, c, d -> ServerConfig().apply {
+                    maxMinds = a; mediaDiscount = b; playerSleepSpell = c; earlyDamageTriggers = d
+                } }
+            )
+
+//            fun decode(buf: FriendlyByteBuf) = ServerConfig().apply {
+//                maxMinds = buf.readInt()
+//                mediaDiscount = buf.readDouble()
+//                playerSleepSpell = buf.readBoolean()
+//                earlyDamageTriggers = buf.readBoolean()
+//            }
         }
     }
 }

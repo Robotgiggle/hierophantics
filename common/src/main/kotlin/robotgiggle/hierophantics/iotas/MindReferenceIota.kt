@@ -21,12 +21,19 @@ import net.minecraft.network.codec.StreamCodec
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.world.entity.player.Player
 import robotgiggle.hierophantics.inits.HierophanticsIotaTypes
+import robotgiggle.hierophantics.mishaps.HostNotFoundMishap
 import java.util.UUID
 
 class MindReferenceIota(val name: String, val hostId: UUID) : Iota(HierophanticsIotaTypes.MIND_REFERENCE::value) {
 	override fun isTruthy(env: CastingEnvironment?) = true
 	override fun toleratesOther(that: Iota): Boolean {
 		return typesMatch(this, that) && this.name == (that as MindReferenceIota).name && this.hostId == that.hostId
+	}
+
+	fun getHost(level: ServerLevel): Player? {
+		val host = level.getEntity(hostId)
+		if (host == null || host !is Player) return null
+		return host
 	}
 
 //	override fun serialize(): Tag {
