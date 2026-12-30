@@ -34,6 +34,7 @@ repositories {
     maven { url = uri("https://maven.terraformersmc.com/releases") }
     maven { url = uri("https://maven.theillusivec4.top") } // Caelus
     maven { url = uri("https://thedarkcolour.github.io/KotlinForForge") }
+    //maven { url = uri("https://maven.hexxy.media/") } // Serialization Hooks 0.4.99999
     exclusiveContent {
         filter {
             includeGroup("maven.modrinth")

@@ -14,8 +14,12 @@
             "item": "minecraft:crafting_table"
         }
 	},
-	"pattern": ["LQL", "PCP", "LPL"],
+	"pattern": [
+		"LQL",
+		"PCP",
+		"LPL"
+	],
 	"result": {
-		"item": "hierophantics:edified_workstation"
+		"id": "hierophantics:edified_workstation"
 	}
 }

@@ -1,4 +1,4 @@
-package robotgiggle.hierophantics.forge
+package robotgiggle.hierophantics.neoforge
 
 import com.google.common.collect.ImmutableSet
 
@@ -13,9 +13,8 @@ import robotgiggle.hierophantics.Hierophantics
 import robotgiggle.hierophantics.HierophanticsVillagers
 import robotgiggle.hierophantics.inits.HierophanticsBlocks
 
-import net.minecraftforge.registries.RegisterEvent
-
 import dev.architectury.registry.registries.DeferredRegister
+import net.neoforged.neoforge.registries.RegisterEvent
 
 object ForgeHierophanticsVillagers {
     val POI_TYPES: DeferredRegister<PoiType> = DeferredRegister.create(Hierophantics.MOD_ID, Registries.POINT_OF_INTEREST_TYPE)

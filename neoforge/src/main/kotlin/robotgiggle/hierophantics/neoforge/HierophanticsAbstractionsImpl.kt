@@ -1,10 +1,10 @@
 @file:JvmName("HierophanticsAbstractionsImpl")
 
-package robotgiggle.hierophantics.forge
+package robotgiggle.hierophantics.neoforge
 
 import robotgiggle.hierophantics.inits.HierophanticsRegistrar
-import net.minecraftforge.registries.RegisterEvent
-import thedarkcolour.kotlinforforge.forge.MOD_BUS
+import net.neoforged.neoforge.registries.RegisterEvent
+import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 
 fun <T : Any> initRegistry(registrar: HierophanticsRegistrar<T>) {
     MOD_BUS.addListener { event: RegisterEvent ->

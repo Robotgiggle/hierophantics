@@ -16,7 +16,7 @@
 		"frame": "challenge",
 		"hidden": false,
 		"icon": {
-			"item": "minecraft:command_block"
+			"id": "minecraft:command_block"
 		},
 		"show_toast": true
 	},

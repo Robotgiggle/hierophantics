@@ -14,7 +14,7 @@ kotlin-forge = "5.8.0"
 minecraft = "1.21.1"
 parchment = "2024.11.17"
 
-architectury = "13.0.2"
+architectury = "13.0.11"
 architectury-plugin = { require="[3.4, 3.5[" }
 architectury-loom = { require="[1.13, 1.17[" }
 
@@ -22,7 +22,7 @@ fabric-loader = "0.19.2"
 fabric-api = "0.92.8+1.20.1"
 
 forge = "21.1.172"
-forge-dependency = "21" # for mods.toml
+forge-dependency = "21" # for neoforge.mods.toml
 
 # mods
 
@@ -36,11 +36,11 @@ patchouli-forge = "1.21.1-93-NEOFORGE"
 
 trinkets = "3.10.0"
 
-cardinalComponents = "6.1.2"
-serializationHooks = "0.4.99999"
+cardinalComponents = "6.1.3"
+#serializationHooks = "0.4.99999"
 mixinExtras = "0.5.0"
 clothConfig = "15.0.140"
-modMenu = "7.1.0"
+modMenu = "11.0.5"
 inline = "1.21.1-1.2.2"
 
 caelus = "7.0.1+1.21.1"
@@ -76,7 +76,7 @@ hexcasting-common = { module="libs:hexcasting-common-1.21.1", version.ref="hexca
 hexcasting-fabric = { module="libs:hexcasting-fabric-1.21.1", version.ref="hexcasting" }
 hexcasting-forge  = { module="libs:hexcasting-neoforge-1.21.1", version.ref="hexcasting" }
 
-# these files were renamed to fit the convention (original names are paucal-[version]+1.21.1-[platform].jar)
+# these three were renamed to fit the convention (original names are paucal-[version]+1.21.1-[platform].jar)
 paucal-common = { module="libs:paucal-common-1.21.1", version.ref="paucal" }
 paucal-fabric = { module="libs:paucal-fabric-1.21.1", version.ref="paucal" }
 paucal-forge  = { module="libs:paucal-neoforge-1.21.1", version.ref="paucal" }
@@ -87,8 +87,12 @@ patchouli-forge  = { module="vazkii.patchouli:Patchouli", version.ref="patchouli
 
 trinkets = { module="dev.emi:trinkets", version.ref="trinkets" }
 
-cardinalComponents = { module="org.ladysnake.cardinal-components-api:cardinal-components-api", version.ref="cardinalComponents" }
-modMenu            = { module="com.terraformersmc:modmenu", version.ref="modMenu" }
+# these four are listed separately since hex needs version 6.1.3 and the all-in-one artifact only has 6.1.2 and 6.2.0
+cardinalComponentsBase   = { module="org.ladysnake.cardinal-components-api:cardinal-components-base", version.ref="cardinalComponents" }
+cardinalComponentsEntity = { module="org.ladysnake.cardinal-components-api:cardinal-components-entity", version.ref="cardinalComponents" }
+cardinalComponentsItem   = { module="org.ladysnake.cardinal-components-api:cardinal-components-item", version.ref="cardinalComponents" }
+cardinalComponentsBlock  = { module="org.ladysnake.cardinal-components-api:cardinal-components-block", version.ref="cardinalComponents" }
+modMenu = { module="com.terraformersmc:modmenu", version.ref="modMenu" }
 
 mixinExtras-common = { module="io.github.llamalad7:mixinextras-common", version.ref="mixinExtras" }
 mixinExtras-fabric = { module="io.github.llamalad7:mixinextras-fabric", version.ref="mixinExtras" }
@@ -109,8 +113,7 @@ asm-commons  = { module="org.ow2.asm:asm-commons", version.ref="asm" }
 asm-tree     = { module="org.ow2.asm:asm-tree", version.ref="asm" }
 asm-util     = { module="org.ow2.asm:asm-util", version.ref="asm" }
 
-
-serializationHooks = { module="libs:serialization-hooks", version.ref="serializationHooks" }
+#serializationHooks = { module="io.github.tropheusj:serialization-hooks", version.ref="serializationHooks" }
 
 [plugins]
 kotlin-jvm = { id="org.jetbrains.kotlin.jvm", version.ref="kotlin" }

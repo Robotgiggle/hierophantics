@@ -25,7 +25,7 @@
 		},
         {
             "type": "hexcasting:brainsweep",
-            "recipe": "hierophantics:brainsweep/activate_flay_bed_master",
+            "recipe": "hierophantics:brainsweep/activate_flay_bed_lv2",
             "text": "hierophantics.page.hierophantics.flay"
         },
 		{

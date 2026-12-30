@@ -1,15 +1,15 @@
 {
   "type": "hexcasting:brainsweep",
   "blockIn": {
-    "type": "block",
+    "type": "hexcasting:block",
     "block": "hierophantics:flay_bed"
   },
   "cost": 1000000,
   "entityIn": {
-    "type": "villager",
-    "minLevel": 1
+    "type": "hexcasting:villager",
+    "minLevel": 2
   },
   "result": {
-    "name": "hierophantics:flay_bed"
+    "Name": "hierophantics:flay_bed"
   }
 }

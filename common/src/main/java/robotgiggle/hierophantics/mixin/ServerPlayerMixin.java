@@ -1,6 +1,7 @@
 package robotgiggle.hierophantics.mixin;
 
 import at.petrak.hexcasting.api.casting.iota.Vec3Iota;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -72,6 +73,11 @@ public abstract class ServerPlayerMixin extends Player {
 
 	@Inject(method = "teleportTo(Lnet/minecraft/server/level/ServerLevel;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;teleport(DDDFF)V", shift = At.Shift.AFTER))
 	private void fireTeleportTriggers3(CallbackInfo ci) {
+		hierophantics$fireTeleportTriggers();
+	}
+
+	@Inject(method = "changeDimension", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;teleport(DDDFF)V", shift = At.Shift.AFTER, ordinal = 0))
+	private void fireTeleportTriggers4(CallbackInfoReturnable<Entity> cir) {
 		hierophantics$fireTeleportTriggers();
 	}
 

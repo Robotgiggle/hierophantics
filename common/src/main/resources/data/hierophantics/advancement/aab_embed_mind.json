@@ -16,7 +16,7 @@
 		"frame": "task",
 		"hidden": true,
 		"icon": {
-			"item": "hierophantics:flay_bed"
+			"id": "hierophantics:flay_bed"
 		},
 		"show_toast": true
 	},

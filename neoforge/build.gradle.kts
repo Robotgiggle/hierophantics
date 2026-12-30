@@ -28,8 +28,8 @@ loom {
 }
 
 hierophanticsModDependencies {
-    // expand versions in mods.toml
-    filesMatching.add("META-INF/mods.toml")
+    // expand versions in neoforge.mods.toml
+    filesMatching.add("META-INF/neoforge.mods.toml")
 
     // transform Gradle version ranges into a Forge-compatible format
     anyVersion = ""

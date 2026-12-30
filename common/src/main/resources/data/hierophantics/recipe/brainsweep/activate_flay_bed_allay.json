@@ -1,15 +1,15 @@
 {
   "type": "hexcasting:brainsweep",
   "blockIn": {
-    "type": "block",
+    "type": "hexcasting:block",
     "block": "hierophantics:flay_bed"
   },
   "cost": 250000,
   "entityIn": {
-    "type": "entity_type",
+    "type": "hexcasting:entity_type",
     "entityType": "minecraft:allay"
   },
   "result": {
-    "name": "hierophantics:flay_bed"
+    "Name": "hierophantics:flay_bed"
   }
 }

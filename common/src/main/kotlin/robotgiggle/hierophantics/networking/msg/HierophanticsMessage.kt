@@ -2,6 +2,7 @@ package robotgiggle.hierophantics.networking.msg
 
 import dev.architectury.networking.NetworkManager
 import dev.architectury.networking.NetworkManager.PacketContext
+import dev.architectury.platform.Platform
 import robotgiggle.hierophantics.Hierophantics
 import robotgiggle.hierophantics.networking.handler.applyOnClient
 import robotgiggle.hierophantics.networking.handler.applyOnServer
@@ -58,7 +59,7 @@ sealed interface HierophanticsMessageCompanion<T : HierophanticsMessage> {
     }
 
     fun register() {
-        //channel.register(type, { msg, buf -> msg.encode(buf) }, ::decode, ::apply)
+        if (Platform.getEnv() == EnvType.CLIENT && Platform.isFabric()) return
         when (SIDE) {
             NetworkManager.Side.C2S -> NetworkManager.registerReceiver(SIDE, TYPE, STREAM_CODEC, ::apply)
             NetworkManager.Side.S2C -> NetworkManager.registerS2CPayloadType(TYPE, STREAM_CODEC)

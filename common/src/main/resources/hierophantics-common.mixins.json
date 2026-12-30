@@ -21,7 +21,6 @@
     "PlayerMixin",
     "ReferenceRegistryEntryMixin",
     "ServerPlayerMixin",
-    "ThrownEnderpearlMixin",
     "VillagerMixin",
     "ZombieVillagerMixin",
     "accessor.PlayerAccessor"

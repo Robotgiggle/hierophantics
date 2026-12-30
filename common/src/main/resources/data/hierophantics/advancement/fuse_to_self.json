@@ -16,8 +16,10 @@
 		"frame": "task",
 		"hidden": true,
 		"icon": {
-			"item": "minecraft:potion",
-			"nbt": "{Potion:\"minecraft:water\"}"
+			"id": "minecraft:potion",
+			"components": {
+				"minecraft:potion_contents": "minecraft:water"
+			}
 		},
 		"show_toast": true
 	},
