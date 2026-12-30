@@ -24,7 +24,7 @@ permissions:
 env:
   # adding a branch name here will make hexdoc deploy prerelease versions of your web book on every push to that branch
   # for example: https://hexcasting.hexxy.media/v/latest/main/en_us/
-  HEXDOC_BRANCHES: '["main"]'
+  HEXDOC_BRANCHES: '["main", "1.21"]'
 
 jobs:
   build-mod:
@@ -165,7 +165,7 @@ jobs:
 
       - uses: hexdoc-dev/actions/setup@v1
         with:
-          python-version: 3.11
+          python-version: 3.12
 
       - id: build
         uses: hexdoc-dev/actions/build@v1
@@ -189,7 +189,7 @@ jobs:
 
       - uses: hexdoc-dev/actions/setup@v1
         with:
-          python-version: 3.11
+          python-version: 3.12
         
       - name: Merge new hexdoc build into existing book
         uses: hexdoc-dev/actions/merge@v1

@@ -15,8 +15,17 @@ authors = [
     { name="Robotgiggle" },
 ]
 keywords = ["hexdoc"]
-requires-python = ">=3.11"
-dynamic = ["version", "dependencies", "optional-dependencies"]
+requires-python = ">=3.12"
+#dynamic = ["version", "dependencies", "optional-dependencies"]
+# /=== Temporary workaround for the 0.12.0 hexdoc book ===\
+dynamic = ["version"]
+dependencies = [
+    "hexdoc-hexcasting~=0.12.0",
+]
+
+[tool.uv.sources]
+hexdoc-hexcasting = { url = "https://github.com/FallingColors/HexMod/raw/e4b391290c6bc2757e4d654cb12eea9b10014495/docs/v/latest/1.21/dist/hexdoc_hexcasting-0.12.0.1.0-py3-none-any.whl" }
+# \=== Temporary workaround for the 0.12.0 hexdoc book ===/
 
 [project.urls]
 Homepage = "https://robotgiggle.github.io/hierophantics"
@@ -30,15 +39,17 @@ source = "gradle-properties"
 py-path = "doc/src/hexdoc_hierophantics/__version__.py"
 key = "modVersion"
 
-[tool.hatch.metadata.hooks.version-catalog]
-dependencies = [
-    { package="hexdoc-hexcasting", op="~=", py-version="1.0", key="hexcasting" },
-]
-
-[tool.hatch.metadata.hooks.version-catalog.optional-dependencies]
-dev = [
-    "ruff~=0.11.13",
-]
+# Temporarily disabled until hexcasting 0.12.0 officially releases
+# This would try to pull a hexdoc book matching that version, but there isn't one since the update isn't out yet
+#[tool.hatch.metadata.hooks.version-catalog]
+#dependencies = [
+#    { package="hexdoc-hexcasting", op="~=", py-version="1.0", key="hexcasting" },
+#]
+#
+#[tool.hatch.metadata.hooks.version-catalog.optional-dependencies]
+#dev = [
+#    "ruff~=0.11.13",
+#]
 
 # directory inclusion
 
@@ -63,7 +74,7 @@ hierophantics = "hexdoc_hierophantics._hooks:HierophanticsPlugin"
 # linting
 
 [tool.pyright]
-pythonVersion = "3.11"
+pythonVersion = "3.12"
 pythonPlatform = "All"
 
 include = ["doc/src"]
