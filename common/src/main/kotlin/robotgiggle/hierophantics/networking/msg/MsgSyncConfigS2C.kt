@@ -15,13 +15,5 @@ data class MsgSyncConfigS2C(val serverConfig: HierophanticsConfig.ServerConfig) 
         override val TYPE = CustomPacketPayload.Type<MsgSyncConfigS2C>(Hierophantics.id("sync_config"))
         override val STREAM_CODEC = HierophanticsConfig.ServerConfig.STREAM_CODEC
                                     .map(::MsgSyncConfigS2C, MsgSyncConfigS2C::serverConfig)
-
-//        override fun decode(buf: FriendlyByteBuf) = MsgSyncConfigS2C(
-//            serverConfig = HierophanticsConfig.ServerConfig.decode(buf),
-//        )
-//
-//        override fun MsgSyncConfigS2C.encode(buf: FriendlyByteBuf) {
-//            serverConfig.encode(buf)
-//        }
     }
 }

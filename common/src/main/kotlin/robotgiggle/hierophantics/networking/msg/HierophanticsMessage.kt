@@ -35,10 +35,6 @@ sealed interface HierophanticsMessageCompanion<T : HierophanticsMessage> {
     val TYPE: CustomPacketPayload.Type<T>
     val STREAM_CODEC: StreamCodec<in RegistryFriendlyByteBuf, T>
 
-//    fun decode(buf: FriendlyByteBuf): T
-//
-//    fun T.encode(buf: FriendlyByteBuf)
-
     fun apply(msg: T, ctx: PacketContext) {
         when (ctx.env) {
             EnvType.SERVER, null -> {
@@ -59,7 +55,7 @@ sealed interface HierophanticsMessageCompanion<T : HierophanticsMessage> {
     }
 
     fun register() {
-        if (Platform.getEnv() == EnvType.CLIENT && Platform.isFabric()) return
+        if (Platform.getEnv() == EnvType.CLIENT) return
         when (SIDE) {
             NetworkManager.Side.C2S -> NetworkManager.registerReceiver(SIDE, TYPE, STREAM_CODEC, ::apply)
             NetworkManager.Side.S2C -> NetworkManager.registerS2CPayloadType(TYPE, STREAM_CODEC)

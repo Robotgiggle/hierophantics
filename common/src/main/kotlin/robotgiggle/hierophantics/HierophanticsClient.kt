@@ -23,18 +23,18 @@ object HierophanticsClient {
 
     var scalingTimestamp = 0L
 
-    // item categories for hallucinations
-    val fish = listOf(
+    // item categories for hallucinations (lazy since this might init before base hex)
+    val fish by lazy { listOf(
         Items.COD, Items.SALMON, Items.PUFFERFISH, Items.TROPICAL_FISH
-    )
-    val mediaItems = listOf(
+    ) }
+    val mediaItems by lazy { listOf(
         HexItems.AMETHYST_DUST.get(), Items.AMETHYST_SHARD,
         HexItems.CHARGED_AMETHYST.get(), HexItems.QUENCHED_SHARD.get()
-    )
-    val mediaBlocks = listOf(
+    ) }
+    val mediaBlocks by lazy { listOf(
         Items.AMETHYST_BLOCK, Items.BUDDING_AMETHYST,
         HexBlocks.QUENCHED_ALLAY.get().asItem()
-    )
+    ) }
     
     fun init() {
         HierophanticsNetworking.initClient()

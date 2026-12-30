@@ -7,8 +7,6 @@ import robotgiggle.hierophantics.networking.msg.HierophanticsMessageCompanion
 import robotgiggle.hierophantics.networking.msg.MsgOwnedMindsS2C
 
 object HierophanticsNetworking {
-    //val CHANNEL: NetworkChannel = NetworkChannel.create(Hierophantics.id("networking_channel"))
-
     fun init() {
         for (subclass in HierophanticsMessageCompanion::class.sealedSubclasses) {
             subclass.objectInstance?.register()

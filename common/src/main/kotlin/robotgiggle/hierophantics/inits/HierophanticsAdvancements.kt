@@ -24,22 +24,10 @@ object HierophanticsAdvancements : HierophanticsRegistrar<CriterionTrigger<*>>(R
 	val FUSE_VILLAGERS = register("fuse_villagers", ::FuseVillagersCriterionTrigger)
 	@JvmField
 	val FUSE_TO_SELF = register("fuse_to_self", ::FuseToSelfCriterionTrigger)
-//    lateinit var EMBED_MIND: EmbedMindCriterion
-//    lateinit var WASTE_MIND: WasteMindCriterion
-//    lateinit var ALL_TRIGGERS: AllTriggersCriterion
-//	lateinit var FUSE_VILLAGERS: FuseVillagersCriterion
-//	lateinit var FUSE_TO_SELF: FuseToSelfCriterion
-//
-//    @JvmStatic
-//    fun init() {
-//        EMBED_MIND = CriteriaTriggers.register("embed_mind", EmbedMindCriterion())
-//        WASTE_MIND = CriteriaTriggers.register("waste_mind", WasteMindCriterion())
-//        ALL_TRIGGERS = CriteriaTriggers.register("all_triggers", AllTriggersCriterion())
-//		FUSE_VILLAGERS = CriteriaTriggers.register("fuse_villagers", FuseVillagersCriterion())
-//		FUSE_TO_SELF = CriteriaTriggers.register("fuse_to_self", FuseToSelfCriterion())
-//    }
 }
 
+// this base class skips over all the usual check-for-conditions parts of the criterion trigger system
+// since all of these criteria are just manually triggered via the trigger() method
 abstract class BaseCriterionTrigger<T : BaseCriterionTrigger.BaseTriggerInstance> : SimpleCriterionTrigger<T>() {
 	fun trigger(player: ServerPlayer) = trigger(player) { true }
 

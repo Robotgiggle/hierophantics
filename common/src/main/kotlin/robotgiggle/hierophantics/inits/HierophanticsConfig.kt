@@ -116,13 +116,6 @@ object HierophanticsConfig {
             this.mediaDiscount = Mth.clamp(this.mediaDiscount, 0.0, 1.0)
         }
 
-//        fun encode(buf: FriendlyByteBuf) {
-//            buf.writeInt(maxMinds)
-//            buf.writeDouble(mediaDiscount)
-//            buf.writeBoolean(playerSleepSpell)
-//            buf.writeBoolean(earlyDamageTriggers)
-//        }
-
         companion object {
             val STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.INT, ServerConfig::maxMinds,
@@ -134,12 +127,6 @@ object HierophanticsConfig {
                 } }
             )
 
-//            fun decode(buf: FriendlyByteBuf) = ServerConfig().apply {
-//                maxMinds = buf.readInt()
-//                mediaDiscount = buf.readDouble()
-//                playerSleepSpell = buf.readBoolean()
-//                earlyDamageTriggers = buf.readBoolean()
-//            }
         }
     }
 }

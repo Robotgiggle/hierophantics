@@ -53,7 +53,6 @@ dependencies {
     modLocalRuntime(libs.cardinalComponentsEntity)
     modLocalRuntime(libs.cardinalComponentsItem)
     modLocalRuntime(libs.cardinalComponentsBlock)
-    //modLocalRuntime(libs.serializationHooks)
     modLocalRuntime(libs.trinkets)
     modLocalRuntime(libs.inline.fabric) { isTransitive = false }
 
