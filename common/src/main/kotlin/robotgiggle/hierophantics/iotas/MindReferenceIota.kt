@@ -31,13 +31,6 @@ class MindReferenceIota(val name: String, val hostId: UUID) : Iota(Hierophantics
 		return host
 	}
 
-//	override fun serialize(): Tag {
-//		val compound = CompoundTag()
-//		compound.putString("name", name)
-//		compound.putString("hostUUID", host.getUUID().toString())
-//		return compound
-//	}
-
 	// names are globally unique so the host doesn't matter
 	override fun hashCode() = name.hashCode()
 
@@ -60,18 +53,6 @@ class MindReferenceIota(val name: String, val hostId: UUID) : Iota(Hierophantics
 
 			override fun codec() = CODEC
 			override fun streamCodec() = STREAM_CODEC
-//			override fun deserialize(nbt: Tag, world: ServerLevel): MindReferenceIota? {
-//				val name = (nbt as CompoundTag).getString("name")
-//				val hostUuid = UUID.fromString(nbt.getString("hostUUID"))
-//				val host = world.getEntity(hostUuid)
-//				if (host == null || host !is Player) return null
-//				if (!HieroServerState.getPlayerState(host).hasMind(name)) return null
-//				return MindReferenceIota(name, host)
-//			}
-//			override fun display(nbt: Tag): Component {
-//				val name = (nbt as CompoundTag).getString("name")
-//				return Component.translatable("hierophantics.tooltip.mind_reference", name).withStyle(ChatFormatting.AQUA)
-//			}
 			override fun color() = 0x55ffff
 		}
 	}
