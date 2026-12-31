@@ -2,7 +2,7 @@
 
 package robotgiggle.hierophantics.fabric
 
-import robotgiggle.hierophantics.inits.HierophanticsRegistrar
+import robotgiggle.hierophantics.registry.HierophanticsRegistrar
 import net.minecraft.core.Registry
 
 fun <T : Any> initRegistry(registrar: HierophanticsRegistrar<T>) {

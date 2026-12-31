@@ -2,7 +2,7 @@
 
 package robotgiggle.hierophantics.neoforge
 
-import robotgiggle.hierophantics.inits.HierophanticsRegistrar
+import robotgiggle.hierophantics.registry.HierophanticsRegistrar
 import net.neoforged.neoforge.registries.RegisterEvent
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 

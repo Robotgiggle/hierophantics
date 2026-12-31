@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.BedBlock
 import net.minecraft.world.level.block.state.properties.BedPart
 import robotgiggle.hierophantics.Hierophantics
 import robotgiggle.hierophantics.HierophanticsVillagers
-import robotgiggle.hierophantics.inits.HierophanticsBlocks
+import robotgiggle.hierophantics.registry.HierophanticsBlocks
 import net.fabricmc.fabric.api.`object`.builder.v1.world.poi.PointOfInterestHelper
 
 import java.util.function.Supplier

@@ -28,7 +28,7 @@ import robotgiggle.hierophantics.blocks.FlayBedBlock;
 import robotgiggle.hierophantics.blocks.FlayBedBlockEntity;
 import robotgiggle.hierophantics.mishaps.NitwitImbuementMishap;
 import robotgiggle.hierophantics.mishaps.MindsCappedMishap;
-import robotgiggle.hierophantics.inits.HierophanticsConfig;
+import robotgiggle.hierophantics.registry.HierophanticsConfig;
 
 import java.util.List;
 

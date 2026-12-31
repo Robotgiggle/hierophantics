@@ -5,14 +5,10 @@ import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.IotaType
 import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota
 import at.petrak.hexcasting.api.casting.mishaps.MishapNotEnoughArgs
-import com.sun.jna.platform.unix.solaris.LibKstat
 import net.minecraft.ChatFormatting
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.Tag
 import net.minecraft.network.chat.Component
-import net.minecraft.server.level.ServerLevel
 import robotgiggle.hierophantics.data.Trigger
-import robotgiggle.hierophantics.inits.HierophanticsIotaTypes
+import robotgiggle.hierophantics.registry.HierophanticsIotaTypes
 
 class TriggerIota(val trigger: Trigger) : Iota(HierophanticsIotaTypes.MIND_REFERENCE::value) {
 	constructor(trigger: String, threshold: Double = -1.0, dmgType: String = "", inverted: Boolean = false) : this(Trigger(trigger, threshold, dmgType, inverted))

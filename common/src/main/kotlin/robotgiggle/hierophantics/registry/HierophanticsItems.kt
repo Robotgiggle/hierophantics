@@ -1,4 +1,4 @@
-package robotgiggle.hierophantics.inits
+package robotgiggle.hierophantics.registry
 
 import net.minecraft.world.item.Item
 import net.minecraft.resources.ResourceKey

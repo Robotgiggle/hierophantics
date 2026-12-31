@@ -1,10 +1,7 @@
 package robotgiggle.hierophantics.networking.msg
 
 import dev.architectury.networking.NetworkManager
-import robotgiggle.hierophantics.inits.HierophanticsConfig // gradle build fails without this, idk why
-import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
-import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import robotgiggle.hierophantics.Hierophantics
 

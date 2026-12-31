@@ -1,4 +1,4 @@
-package robotgiggle.hierophantics.inits
+package robotgiggle.hierophantics.registry
 
 import robotgiggle.hierophantics.Hierophantics.id
 import net.minecraft.core.registries.BuiltInRegistries

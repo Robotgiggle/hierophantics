@@ -1,4 +1,4 @@
-package robotgiggle.hierophantics.inits
+package robotgiggle.hierophantics.registry
 
 import com.mojang.serialization.Codec
 import robotgiggle.hierophantics.Hierophantics

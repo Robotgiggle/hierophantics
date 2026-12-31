@@ -1,4 +1,4 @@
-package robotgiggle.hierophantics.inits
+package robotgiggle.hierophantics.registry
 
 import dev.architectury.platform.Platform
 import net.fabricmc.api.EnvType

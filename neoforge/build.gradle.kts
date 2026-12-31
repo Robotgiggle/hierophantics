@@ -2,7 +2,7 @@ plugins {
     id("hierophantics.platform")
 }
 
-val modId: String by project
+val modId = project.property("modId") as String
 
 architectury {
     platformSetupLoomIde()
@@ -47,28 +47,28 @@ hierophanticsModDependencies {
 
 dependencies {
     neoForge(libs.forge)
-    modApi(libs.architectury.forge)
+    modApi(libs.architectury.neoforge)
 
-    implementation(libs.kotlin.forge)
+    implementation(libs.kotlin.neoforge)
 
     // this uses api() rather than modApi() base hex's xplat accesswidener mapping is named rather than mojang
-    api(libs.hexcasting.forge) { isTransitive = false }
+    api(libs.hexcasting.neoforge) { isTransitive = false }
     // Hex Casting dependencies
     // we use modLocalRuntime to add these to the development runtime, but not at compile time or for consumers of this project
     // but we use PAUCAL for datagen, so that's part of the actual implementation
-    modImplementation(libs.paucal.forge)
-    modLocalRuntime(libs.patchouli.forge)
+    modImplementation(libs.paucal.neoforge)
+    modLocalRuntime(libs.patchouli.neoforge)
     modLocalRuntime(libs.caelus)
-    modLocalRuntime(libs.inline.forge) { isTransitive = false }
+    modLocalRuntime(libs.inline.neoforge) { isTransitive = false }
 
-    modApi(libs.clothConfig.forge)
+    modApi(libs.clothConfig.neoforge)
 
     libs.mixinExtras.common.also {
         compileOnly(it)
         annotationProcessor(it)
     }
 
-    libs.mixinExtras.forge.also {
+    libs.mixinExtras.neoforge.also {
         localRuntime(it)
         include(it)
     }

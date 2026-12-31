@@ -14,9 +14,9 @@ plugins {
     id("me.modmuss50.mod-publish-plugin")
 }
 
-val platform: String by project
-val curseforgeId: String by project
-val modrinthId: String by project
+val platform = project.property("platform") as String
+val curseforgeId = project.property("curseforgeId") as String
+val modrinthId = project.property("modrinthId") as String
 
 val minecraftVersion = libs.versions.minecraft.get()
 

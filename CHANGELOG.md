@@ -1,5 +1,9 @@
 # Hierophantics
 
+## 2.0.0
+- Updated to Minecraft version 1.21.1!
+- Reading data from mind reference iotas now requires the mind's owner to exist in the world
+
 ## 1.4.1
 - 'When teleporting' trigger no longer has a minimum distance, and no longer fails to detect various common teleport methods
 - Merging villagers now triggers the correct advancement (it was previously triggering the advancement for wasting a mind)

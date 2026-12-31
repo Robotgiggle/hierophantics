@@ -9,8 +9,8 @@ import net.minecraft.sounds.SoundEvents;
 import robotgiggle.hierophantics.data.HieroServerState;
 import robotgiggle.hierophantics.data.Trigger;
 import robotgiggle.hierophantics.blocks.FlayBedBlock;
-import robotgiggle.hierophantics.inits.HierophanticsConfig;
-import robotgiggle.hierophantics.inits.HierophanticsEffects;
+import robotgiggle.hierophantics.registry.HierophanticsConfig;
+import robotgiggle.hierophantics.registry.HierophanticsEffects;
 import robotgiggle.hierophantics.HierophanticsClient;
 import robotgiggle.hierophantics.Hierophantics;
 

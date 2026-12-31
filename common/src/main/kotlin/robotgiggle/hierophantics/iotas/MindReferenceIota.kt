@@ -8,9 +8,6 @@ import at.petrak.hexcasting.api.casting.mishaps.MishapNotEnoughArgs
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
-import robotgiggle.hierophantics.data.HieroServerState
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.Tag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.network.chat.Component
 import net.minecraft.ChatFormatting
@@ -18,10 +15,8 @@ import net.minecraft.core.UUIDUtil
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
-import net.minecraft.util.ExtraCodecs
 import net.minecraft.world.entity.player.Player
-import robotgiggle.hierophantics.inits.HierophanticsIotaTypes
-import robotgiggle.hierophantics.mishaps.HostNotFoundMishap
+import robotgiggle.hierophantics.registry.HierophanticsIotaTypes
 import java.util.UUID
 
 class MindReferenceIota(val name: String, val hostId: UUID) : Iota(HierophanticsIotaTypes.MIND_REFERENCE::value) {

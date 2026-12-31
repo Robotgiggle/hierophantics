@@ -7,8 +7,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.RandomSource;
 import robotgiggle.hierophantics.Hierophantics;
 import robotgiggle.hierophantics.HierophanticsClient;
-import robotgiggle.hierophantics.inits.HierophanticsConfig;
-import robotgiggle.hierophantics.inits.HierophanticsEffects;
+import robotgiggle.hierophantics.registry.HierophanticsConfig;
+import robotgiggle.hierophantics.registry.HierophanticsEffects;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

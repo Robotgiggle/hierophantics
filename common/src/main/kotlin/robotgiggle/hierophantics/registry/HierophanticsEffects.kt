@@ -1,4 +1,4 @@
-package robotgiggle.hierophantics.inits
+package robotgiggle.hierophantics.registry
 
 import at.petrak.hexcasting.common.lib.HexAttributes
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation

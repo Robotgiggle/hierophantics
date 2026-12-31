@@ -29,16 +29,16 @@ import net.minecraft.sounds.SoundSource
 import robotgiggle.hierophantics.Hierophantics
 import robotgiggle.hierophantics.data.HieroServerState
 import robotgiggle.hierophantics.HierophanticsVillagers
-import robotgiggle.hierophantics.inits.HierophanticsEffects
-import robotgiggle.hierophantics.inits.HierophanticsAdvancements
-import robotgiggle.hierophantics.inits.HierophanticsBlockEntities
+import robotgiggle.hierophantics.registry.HierophanticsEffects
+import robotgiggle.hierophantics.registry.HierophanticsAdvancements
+import robotgiggle.hierophantics.registry.HierophanticsBlockEntities
 import robotgiggle.hierophantics.networking.msg.MsgOwnedMindsS2C
 import robotgiggle.hierophantics.networking.msg.MsgHallucinationTriggerS2C
 
 import at.petrak.hexcasting.api.casting.ParticleSpray
 import at.petrak.hexcasting.api.pigment.FrozenPigment
 import at.petrak.hexcasting.common.lib.HexItems
-import robotgiggle.hierophantics.inits.BaseCriterionTrigger
+import robotgiggle.hierophantics.registry.BaseCriterionTrigger
 import kotlin.math.pow
 
 class FlayBedBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(HierophanticsBlockEntities.FLAY_BED.value, pos, state) {

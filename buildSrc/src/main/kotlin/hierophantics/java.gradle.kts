@@ -10,8 +10,8 @@ plugins {
     id("architectury-plugin")
 }
 
-val mavenGroup: String by project
-val modVersion: String by project
+val mavenGroup = project.property("mavenGroup") as String
+val modVersion = project.property("modVersion") as String
 val javaVersion = libs.versions.java.get().toInt()
 val release = System.getenv("RELEASE") == "true"
 

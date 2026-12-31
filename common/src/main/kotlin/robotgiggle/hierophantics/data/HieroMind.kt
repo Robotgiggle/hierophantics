@@ -3,16 +3,13 @@ package robotgiggle.hierophantics.data
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM
 import at.petrak.hexcasting.api.casting.eval.vm.CastingImage
 import at.petrak.hexcasting.api.casting.iota.IotaType
-import at.petrak.hexcasting.api.casting.iota.ListIota
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.utils.TreeList
-import at.petrak.hexcasting.api.utils.putCompound
 import at.petrak.hexcasting.common.lib.HexSounds
 import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import robotgiggle.hierophantics.HieroMindCastEnv
-import robotgiggle.hierophantics.inits.HierophanticsSounds
-import net.minecraft.nbt.CompoundTag
+import robotgiggle.hierophantics.registry.HierophanticsSounds
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
 import net.minecraft.sounds.SoundSource

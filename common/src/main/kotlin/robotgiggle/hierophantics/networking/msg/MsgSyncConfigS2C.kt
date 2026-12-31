@@ -1,9 +1,7 @@
 package robotgiggle.hierophantics.networking.msg
 
 import dev.architectury.networking.NetworkManager
-import robotgiggle.hierophantics.inits.HierophanticsConfig
-import net.minecraft.network.FriendlyByteBuf
-import net.minecraft.network.codec.StreamCodec
+import robotgiggle.hierophantics.registry.HierophanticsConfig
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import robotgiggle.hierophantics.Hierophantics
 

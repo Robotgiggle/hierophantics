@@ -1,4 +1,4 @@
-package robotgiggle.hierophantics.inits
+package robotgiggle.hierophantics.registry
 
 import at.petrak.hexcasting.common.lib.HexBlocks
 import net.minecraft.world.item.Item

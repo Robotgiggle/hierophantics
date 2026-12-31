@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.BedBlock
 import net.minecraft.world.level.block.state.properties.BedPart
 import robotgiggle.hierophantics.Hierophantics
 import robotgiggle.hierophantics.HierophanticsVillagers
-import robotgiggle.hierophantics.inits.HierophanticsBlocks
+import robotgiggle.hierophantics.registry.HierophanticsBlocks
 
 import dev.architectury.registry.registries.DeferredRegister
 import net.neoforged.neoforge.registries.RegisterEvent

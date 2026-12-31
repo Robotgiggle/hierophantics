@@ -1,4 +1,4 @@
-package robotgiggle.hierophantics.inits
+package robotgiggle.hierophantics.registry
 
 import net.minecraft.network.chat.Component
 import net.minecraft.commands.arguments.EntityArgument

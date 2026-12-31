@@ -15,8 +15,8 @@ plugins {
     id("at.petra-k.pkpcpbp.PKJson5Plugin")
 }
 
-val modId: String by project
-val platform: String by project
+val modId = project.property("modId") as String
+val platform = project.property("platform") as String
 
 base.archivesName = "${modId}-$platform"
 

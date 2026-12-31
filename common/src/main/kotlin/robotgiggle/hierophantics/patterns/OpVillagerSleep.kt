@@ -16,8 +16,8 @@ import net.minecraft.world.entity.schedule.ScheduleBuilder
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.network.chat.Component
 import robotgiggle.hierophantics.data.HieroServerState
-import robotgiggle.hierophantics.inits.HierophanticsConfig
-import robotgiggle.hierophantics.inits.HierophanticsEffects
+import robotgiggle.hierophantics.registry.HierophanticsConfig
+import robotgiggle.hierophantics.registry.HierophanticsEffects
 import robotgiggle.hierophantics.minterface.VillagerMinterface
 import robotgiggle.hierophantics.mixin.accessor.PlayerAccessor
 

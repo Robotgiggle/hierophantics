@@ -1,7 +1,7 @@
 package robotgiggle.hierophantics.fabric
 
 import robotgiggle.hierophantics.Hierophantics
-import robotgiggle.hierophantics.inits.HierophanticsCommands
+import robotgiggle.hierophantics.registry.HierophanticsCommands
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 

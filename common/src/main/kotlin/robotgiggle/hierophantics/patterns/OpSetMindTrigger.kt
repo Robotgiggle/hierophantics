@@ -9,7 +9,7 @@ import at.petrak.hexcasting.api.misc.MediaConstants
 import robotgiggle.hierophantics.data.HieroPlayerState
 import robotgiggle.hierophantics.data.HieroServerState
 import robotgiggle.hierophantics.data.Trigger
-import robotgiggle.hierophantics.inits.HierophanticsAdvancements
+import robotgiggle.hierophantics.registry.HierophanticsAdvancements
 import robotgiggle.hierophantics.iotas.TriggerIota
 import robotgiggle.hierophantics.iotas.getTrigger
 import robotgiggle.hierophantics.iotas.getMindReference

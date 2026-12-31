@@ -10,9 +10,9 @@ import at.petrak.hexcasting.client.ClientTickCounter
 import at.petrak.hexcasting.common.lib.HexItems
 import at.petrak.hexcasting.common.lib.HexBlocks
 import at.petrak.hexcasting.common.items.ItemStaff
-import robotgiggle.hierophantics.inits.HierophanticsEffects
-import robotgiggle.hierophantics.inits.HierophanticsConfig
-import robotgiggle.hierophantics.inits.HierophanticsConfig.GlobalConfig
+import robotgiggle.hierophantics.registry.HierophanticsEffects
+import robotgiggle.hierophantics.registry.HierophanticsConfig
+import robotgiggle.hierophantics.registry.HierophanticsConfig.GlobalConfig
 import me.shedaniel.autoconfig.AutoConfig
 import robotgiggle.hierophantics.networking.HierophanticsNetworking
 import kotlin.math.abs
