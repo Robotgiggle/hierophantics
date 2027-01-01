@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component
 import robotgiggle.hierophantics.data.Trigger
 import robotgiggle.hierophantics.registry.HierophanticsIotaTypes
 
-class TriggerIota(val trigger: Trigger) : Iota(HierophanticsIotaTypes.MIND_REFERENCE::value) {
+class TriggerIota(val trigger: Trigger) : Iota(HierophanticsIotaTypes.TRIGGER::value) {
 	constructor(trigger: String, threshold: Double = -1.0, dmgType: String = "", inverted: Boolean = false) : this(Trigger(trigger, threshold, dmgType, inverted))
     
     override fun isTruthy(env: CastingEnvironment?) = true
@@ -41,10 +41,6 @@ class TriggerIota(val trigger: Trigger) : Iota(HierophanticsIotaTypes.MIND_REFER
 		return Component.translatable("hierophantics.tooltip.trigger", typeDisplay).withStyle(ChatFormatting.YELLOW)
 	}
 
-//	override fun serialize(): Tag {
-//		return trigger.serialize()
-//	}
-
 	companion object {
 		@JvmField
 		val TYPE: IotaType<TriggerIota> = object : IotaType<TriggerIota>() {
@@ -53,29 +49,7 @@ class TriggerIota(val trigger: Trigger) : Iota(HierophanticsIotaTypes.MIND_REFER
 
 			override fun codec() = CODEC
 			override fun streamCodec() = STREAM_CODEC
-//			override fun deserialize(nbt: Tag, world: ServerLevel): TriggerIota? {
-//				return TriggerIota(Trigger.deserialize(nbt))
-//			}
-//			override fun display(nbt: Tag): Component {
-//				var typeDisplay: Component
-//				val type = (nbt as CompoundTag).getString("trigger")
-//				val dmgType = nbt.getString("dmgType")
-//				val threshold = nbt.getDouble("threshold")
-//				val inverted = nbt.getBoolean("inverted")
-//				if (!dmgType.equals("")) {
-//					typeDisplay = Component.translatable("hierophantics.tooltip.trigger_type.damage_typed", dmgType)
-//				} else if (threshold != -1.0) {
-//					val dir = if (inverted.xor(type == "velocity" || type == "fall"))
-//						Component.translatable("hierophantics.tooltip.threshold_upward")
-//					else
-//						Component.translatable("hierophantics.tooltip.threshold_downward")
-//					typeDisplay = Component.translatable("hierophantics.tooltip.trigger_type." + type, dir, threshold)
-//				} else {
-//					typeDisplay = Component.translatable("hierophantics.tooltip.trigger_type." + type)
-//				}
-//				return Component.translatable("hierophantics.tooltip.trigger", typeDisplay).withStyle(ChatFormatting.YELLOW)
-//			}
-			override fun color() = 0xffff55
+			override fun color() = 0xff_ffff55.toInt()
 		}
 	}
 }

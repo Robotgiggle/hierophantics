@@ -20,15 +20,6 @@ class HieroMind(
 	var trigger: Trigger = Trigger.none(),
 	var muted: Boolean = false
 ) {
-
-//	fun serialize(): CompoundTag {
-//		val compound = CompoundTag()
-//		compound.putCompound("hex", hex)
-//		compound.putCompound("trigger", trigger.serialize())
-//		compound.putBoolean("muted", muted)
-//		return compound
-//	}
-
 	fun cast(player: ServerPlayer, initialStack: List<Iota> = listOf()) {
 		if (!hex.isPresent) return
 		val hand = if (!player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty
@@ -49,11 +40,5 @@ class HieroMind(
 			Trigger.CODEC.fieldOf("trigger").forGetter(HieroMind::trigger),
 			Codec.BOOL.fieldOf("muted").forGetter(HieroMind::muted)
 		).apply(instance, ::HieroMind) }
-
-//		fun deserialize(compound: CompoundTag) = HieroMind(
-//			compound.getCompound("hex"),
-//			Trigger.deserialize(compound.getCompound("trigger")),
-//			compound.getBoolean("muted")
-//		)
 	}
 }

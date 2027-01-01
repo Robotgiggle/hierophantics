@@ -16,11 +16,17 @@ import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.world.entity.player.Player
+import robotgiggle.hierophantics.data.HieroServerState
 import robotgiggle.hierophantics.registry.HierophanticsIotaTypes
 import java.util.UUID
 
 class MindReferenceIota(val name: String, val hostId: UUID) : Iota(HierophanticsIotaTypes.MIND_REFERENCE::value) {
-	override fun isTruthy(env: CastingEnvironment?) = true
+	override fun isTruthy(env: CastingEnvironment?): Boolean {
+		if (env == null) return true
+		val host = getHost(env.world) ?: return false
+		return HieroServerState.getPlayerState(host).hasMind(name)
+	}
+
 	override fun toleratesOther(that: Iota): Boolean {
 		return typesMatch(this, that) && this.name == (that as MindReferenceIota).name && this.hostId == that.hostId
 	}
@@ -53,7 +59,7 @@ class MindReferenceIota(val name: String, val hostId: UUID) : Iota(Hierophantics
 
 			override fun codec() = CODEC
 			override fun streamCodec() = STREAM_CODEC
-			override fun color() = 0x55ffff
+			override fun color() = 0xff_55ffff.toInt()
 		}
 	}
 }

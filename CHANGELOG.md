@@ -1,8 +1,9 @@
 # Hierophantics
 
-## 2.0.0
+## 2.0.0 [UNRELEASED]
 - Updated to Minecraft version 1.21.1!
 - Reading data from mind reference iotas now requires the mind's owner to exist in the world
+- Mind reference iotas are now falsy if the mind has been freed or its owner does not currently exist
 
 ## 1.4.1
 - 'When teleporting' trigger no longer has a minimum distance, and no longer fails to detect various common teleport methods
