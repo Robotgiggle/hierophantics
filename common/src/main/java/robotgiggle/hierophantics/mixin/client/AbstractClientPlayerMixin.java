@@ -50,11 +50,11 @@ public class AbstractClientPlayerMixin {
         
         // hallucinate allay nosies and amethyst chimes due to Manifold Mind
         if (rand.nextDouble() < config.getAllayRate() && cPlayer.hasEffect(HierophanticsEffects.MEDIA_DISCOUNT.asHolder())) {
-            Vec3 source = hierophantics$randomSpherePoint((rand.nextDouble() * 2.5) + 3, rand).add(cPlayer.position());
+            Vec3 source = hierophantics$randomSpherePoint((rand.nextDouble() * 2.5) + 2.5, rand).add(cPlayer.position());
             if (Hierophantics.isAprilFools()) {
                 cPlayer.clientLevel.playLocalSound(source.x, source.y, source.z, SoundEvents.SALMON_FLOP, SoundSource.PLAYERS, 0.8f, 1f, true);
             } else if (rand.nextDouble() < 0.5) {
-                cPlayer.clientLevel.playLocalSound(source.x, source.y, source.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, (0.5f + rand.nextFloat() * 1.2F), true);
+                cPlayer.clientLevel.playLocalSound(source.x, source.y, source.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 5f, (0.5f + rand.nextFloat() * 1.2F), true);
             } else {
                 cPlayer.clientLevel.playLocalSound(source.x, source.y, source.z, SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM, SoundSource.PLAYERS, 0.3f, 1f, true);
             }

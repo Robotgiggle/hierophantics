@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(AbstractContainerScreen.class)
 public class AbstractContainerScreenMixin {
-    // The mixin for renderSlot() is platform-specific since NeoForge changes around the code
+    // The mixin for renderSlot() is platform-specific since NeoForge changes how that method works
 
     @ModifyArg(method = "renderFloatingItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;renderItem(Lnet/minecraft/world/item/ItemStack;II)V"), index = 0)
     private ItemStack hallucinateItemInCursor(ItemStack original) {

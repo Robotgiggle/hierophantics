@@ -16,7 +16,8 @@ fun HierophanticsMessageS2C.applyOnClient(ctx: PacketContext) = ctx.queue {
         }
 
         is MsgHallucinationTriggerS2C -> {
-            HierophanticsClient.setHallucinationScaling(strength)
+            val currentScaling = HierophanticsClient.getHallucinationScaling()
+            HierophanticsClient.setHallucinationScaling(maxOf(strength, currentScaling))
         }
     }
 }
