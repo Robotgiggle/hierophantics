@@ -1,13 +1,7 @@
 package robotgiggle.hierophantics.data
 
-import at.petrak.hexcasting.api.utils.asCompound
-import at.petrak.hexcasting.api.utils.putCompound
-import at.petrak.hexcasting.api.utils.putList
 import at.petrak.hexcasting.api.casting.iota.Iota
 import robotgiggle.hierophantics.Hierophantics
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.Tag
-import net.minecraft.nbt.ListTag
 import net.minecraft.world.phys.Vec3
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.MinecraftServer
@@ -124,12 +118,21 @@ class HieroPlayerState(
 	}
 
 	companion object {
+		// minds are encoded as a list of pairs rather than a true mapping, to preserve their creation order
+		val MINDS_CODEC: Codec<MutableMap<String, HieroMind>> = RecordCodecBuilder.create { instance -> instance.group(
+			Codec.STRING.fieldOf("name").forGetter(Pair<String, HieroMind>::first),
+			Codec.withAlternative(HieroMind.CODEC, HieroDatafixer.OLD_MIND_CODEC)
+				 .fieldOf("mind").forGetter(Pair<String, HieroMind>::second)
+		).apply(instance, ::Pair) }.listOf().xmap(
+			{ pairList -> pairList.toMap(mutableMapOf()) },
+			{ mindMap -> mindMap.map{ Pair(it.key, it.value) } }
+		)
+
 		val CODEC: Codec<HieroPlayerState> = RecordCodecBuilder.create { instance -> instance.group(
 			Codec.INT.fieldOf("owned").forGetter(HieroPlayerState::ownedMinds),
 			Codec.BOOL.fieldOf("disabled").forGetter(HieroPlayerState::disabled),
 			Codec.STRING.fieldOf("lastDmgType").forGetter(HieroPlayerState::lastDmgType),
-			Codec.unboundedMap(Codec.STRING, HieroMind.CODEC).xmap({ m -> m.toMutableMap() }, { it })
-				.fieldOf("minds").forGetter(HieroPlayerState::hieroMinds)
+			MINDS_CODEC.fieldOf("minds").forGetter(HieroPlayerState::hieroMinds)
 		).apply(instance, ::HieroPlayerState) }
 	}
 }
