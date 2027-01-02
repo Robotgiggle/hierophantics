@@ -20,7 +20,7 @@ import robotgiggle.hierophantics.data.HieroServerState
 import robotgiggle.hierophantics.registry.HierophanticsIotaTypes
 import java.util.UUID
 
-class MindReferenceIota(val name: String, val hostId: UUID) : Iota(HierophanticsIotaTypes.MIND_REFERENCE::value) {
+class MindReferenceIota(val name: String, val hostUUID: UUID) : Iota(HierophanticsIotaTypes.MIND_REFERENCE::value) {
 	override fun isTruthy(env: CastingEnvironment?): Boolean {
 		if (env == null) return true
 		val host = getHost(env.world) ?: return false
@@ -28,11 +28,11 @@ class MindReferenceIota(val name: String, val hostId: UUID) : Iota(Hierophantics
 	}
 
 	override fun toleratesOther(that: Iota): Boolean {
-		return typesMatch(this, that) && this.name == (that as MindReferenceIota).name && this.hostId == that.hostId
+		return typesMatch(this, that) && this.name == (that as MindReferenceIota).name && this.hostUUID == that.hostUUID
 	}
 
 	fun getHost(level: ServerLevel): Player? {
-		val host = level.getEntity(hostId)
+		val host = level.getEntity(hostUUID)
 		if (host == null || host !is Player) return null
 		return host
 	}
@@ -49,11 +49,11 @@ class MindReferenceIota(val name: String, val hostId: UUID) : Iota(Hierophantics
 		val TYPE: IotaType<MindReferenceIota> = object : IotaType<MindReferenceIota>() {
 			val CODEC: MapCodec<MindReferenceIota> = RecordCodecBuilder.mapCodec{ instance -> instance.group(
 				Codec.STRING.fieldOf("name").forGetter(MindReferenceIota::name),
-				UUIDUtil.CODEC.fieldOf("hostId").forGetter(MindReferenceIota::hostId)
+				UUIDUtil.STRING_CODEC.fieldOf("hostUUID").forGetter(MindReferenceIota::hostUUID)
 			).apply(instance, ::MindReferenceIota) }
 			val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, MindReferenceIota> = StreamCodec.composite(
 				ByteBufCodecs.STRING_UTF8, MindReferenceIota::name,
-				UUIDUtil.STREAM_CODEC, MindReferenceIota::hostId,
+				UUIDUtil.STREAM_CODEC, MindReferenceIota::hostUUID,
 				::MindReferenceIota
 			)
 
